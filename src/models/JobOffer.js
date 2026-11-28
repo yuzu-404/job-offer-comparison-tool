@@ -1,15 +1,27 @@
+
+import Compensation from "./Compensation.js";
+import Benefits from "./Benefits.js";
+import WorkConditions from "./WorkConditions.js";
+
 class JobOffer {
-    constructor(company, salary, bonus, benefits, workConditions) {
-        this.company = company
-        this.salary = salary
-        this.bonus = bonus
-        this.benefits = benefits
-        this.workConditions = workConditions
+    constructor(
+        companyName = "",
+        positionTitle = "",
+        compensation = new Compensation(),
+        benefits = new Benefits(),
+        workConditions = new WorkConditions()
+    ) {
+        this.companyName = companyName;
+        this.positionTitle = positionTitle;
+        this.compensation = compensation;
+        this.benefits = benefits;
+        this.workConditions = workConditions;
     }
 
     getTotalCompensation() {
-        return Number(this.salary) + Number(this.bonus)
+        return Number(this.compensation.salary) +
+               Number(this.compensation.bonus);
     }
 }
 
-export default JobOffer
+export default JobOffer;
