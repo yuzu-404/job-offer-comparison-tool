@@ -363,3 +363,19 @@ textarea:focus {
         grid-template-columns: 1fr;
     }
 }
+
+
+.highlighted-priority {
+    background-color: rgba(129, 140, 248, 0.15);
+}
+
+.highlighted-priority th {
+    border-left: 3px solid #818cf8;
+}
+
+.highlighted-priority span {
+    color: #a5b4fc;
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 8px;
+}
