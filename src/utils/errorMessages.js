@@ -18,7 +18,8 @@ const errorMessages = {
   ptoDaysInvalid: "PTO days must be a whole number (0 or higher).",
   workConditionsRequired: "Work conditions information is required.",
   workArrangementRequired: "Please enter a work arrangement.",
-  hoursPerWeekInvalid: "Hours per week must be greater than 0."
+  hoursPerWeekInvalid: "Hours per week must be greater than 0.",
+  hoursPerWeekMax: "Weekly working hours cannot exceed 168."
 };
 
 // Returns the message for an error code.

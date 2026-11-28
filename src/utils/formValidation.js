@@ -66,6 +66,9 @@ export function getFormErrors(offer) {
 
     errors.push(errorCode ? getErrorMessage(errorCode) : message);
   }
+  if (Number(offer.workConditions?.hoursPerWeek) > 168) {
+    errors.push(getErrorMessage("hoursPerWeekMax"));
+}
 
   return [...new Set(errors)];
 }

@@ -3,7 +3,8 @@ import JobOffer from './models/JobOffer'
 import Compensation from './models/Compensation'
 import Benefits from './models/Benefits'
 import WorkConditions from './models/WorkConditions'
-import { validateJobOffer } from './utils/validation'
+import { getFormErrors } from './utils/formValidation.js'
+import { OfferComparison } from './models/OfferComparison.js'
 
 function formatNumber(value) {
     const digits = String(value ?? '')
@@ -113,24 +114,13 @@ function saveOffers() {
         const errors = []
 
         offers.forEach((offer, index) => {
-            const offerErrors = validateJobOffer(offer)
+    const offerErrors = getFormErrors(offer)
 
-            if (!offer.companyName.trim()) {
-                offerErrors.push('Company name is required.')
-            }
-
-            if (!offer.positionTitle.trim()) {
-                offerErrors.push('Position title is required.')
-            }
-
-            if (Number(offer.workConditions.hoursPerWeek) > 168) {
-                offerErrors.push('Weekly working hours cannot exceed 168.')
-            }
-
-            offerErrors.forEach(error => {
-                errors.push(`Job Offer ${index + 1}: ${error}`)
-            })
-        })
+    offerErrors.forEach(error => {
+        errors.push(`Job Offer ${index + 1}: ${error}`)
+    })
+})
+        
 
         if (errors.length > 0) {
             alert(errors.join('\n'))
@@ -160,6 +150,9 @@ function saveOffers() {
         try {
             localStorage.setItem('jobOffers', JSON.stringify(jobOffers))
             console.log('Saved Job Offers:', jobOffers)
+            const comparison = new OfferComparison(jobOffers[0], jobOffers[1])
+            const results = comparison.compareOffers()
+            console.log('Comparison Results:', results)
             alert('Job offers saved successfully!')
         } catch (error) {
             console.error('Unable to save job offers:', error)
