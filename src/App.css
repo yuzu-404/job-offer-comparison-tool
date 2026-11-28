@@ -288,3 +288,78 @@ textarea:focus {
     padding: 16px;
   }
 }
+
+.priority-selection {
+    padding: 24px;
+    margin: 30px 0;
+    border: 1px solid #34343e;
+    border-radius: 16px;
+    text-align: left;
+}
+
+.priority-selection h2 {
+    margin-top: 0;
+}
+
+.priority-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    margin: 6px;
+    border: 1px solid #454550;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.priority-option:hover {
+    border-color: #818cf8;
+    background: rgba(129, 140, 248, 0.08);
+}
+
+.priority-option:has(input:checked) {
+    background: rgba(129, 140, 248, 0.15);
+    border-color: #818cf8;
+}
+
+.priority-option input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    accent-color: #818cf8;
+    cursor: pointer;
+}
+
+.priority-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.priority-grid .priority-option {
+    margin: 0;
+}
+
+.priority-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.priority-footer button {
+    background: transparent;
+    color: #818cf8;
+    border: 1px solid #454550;
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .priority-grid {
+        grid-template-columns: 1fr;
+    }
+}

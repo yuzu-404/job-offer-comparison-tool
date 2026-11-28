@@ -5,6 +5,7 @@ import Benefits from './models/Benefits'
 import WorkConditions from './models/WorkConditions'
 import { getFormErrors } from './utils/formValidation.js'
 import { OfferComparison } from './models/OfferComparison.js'
+import PrioritySelection from './PrioritySelection'
 
 function formatNumber(value) {
     const digits = String(value ?? '')
@@ -68,6 +69,7 @@ function normalizeOffer(offer) {
 }
 
 function JobOfferForm() {
+    const [priorities, setPriorities] = useState([])
     const [offers, setOffers] = useState(() => {
         try {
             const savedOffers = JSON.parse(
@@ -165,6 +167,10 @@ function saveOffers() {
         <div className="job-offer-page">
             <h1>Job Offer Evaluation Tool</h1>
             <p>Enter the details of two job offers to compare them.</p>
+            <PrioritySelection
+            priorities={priorities}
+            setPriorities={setPriorities}
+            />
 
             <div className="offers-grid">
                 {offers.map((offer, index) => (
