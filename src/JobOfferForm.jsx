@@ -167,14 +167,17 @@ function saveOffers() {
         }
     }
 
-    return (
-    <div>
-      <h1>Job Offer Evaluation Tool</h1>
-      <p>Enter the details of two job offers to compare them.</p>
 
-      {offers.map((offer, index) => (
-        <section key={index}>
-            <h2>Job Offer {index + 1}</h2>
+    return (
+        <div className="job-offer-page">
+            <h1>Job Offer Evaluation Tool</h1>
+            <p>Enter the details of two job offers to compare them.</p>
+
+            <div className="offers-grid">
+                {offers.map((offer, index) => (
+                    <section key={index} className="offer-card">
+                        <h2>Job Offer {index + 1}</h2>
+
 
             <label htmlFor={`company-${index}`}>Company Name:</label>
             <input
@@ -331,18 +334,20 @@ function saveOffers() {
 
                 </section>
             ))}
-
-            <button
-                type="button"
-                onClick={saveOffers}
-            >
-                Save Offers
-            </button>
         </div>
+
+        <button
+            type="button"
+            onClick={saveOffers}
+        >
+            Save Offers
+        </button>
+    </div>
     )
 }
 
 export default JobOfferForm
+
 
 
 
