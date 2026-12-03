@@ -40,7 +40,20 @@ export class OfferComparison {
     const bonus1 = Number(this.offer1.compensation.bonus);
     const bonus2 = Number(this.offer2.compensation.bonus);
 
+    const compensation = offers.map(offer => {
+      const { salary, bonus, stockEquity = 0, signingBonus = 0 } = offer.compensation;
+      for (const value of [stockEquity, signingBonus]) {
+        if (!Number.isFinite(Number(value)) || Number(value) < 0) {
+          throw new Error("Invalid additional compensation.");
+        }
+      }
+      const annualTotal = Number(salary) + Number(bonus) + Number(stockEquity);
+      return { stockEquity: Number(stockEquity), signingBonus: Number(signingBonus),
+        annualTotal, firstYearTotal: annualTotal + Number(signingBonus) };
+    });
+
     return {
+      compensation: { offer1: compensation[0], offer2: compensation[1] },
       salaryDifference: Math.abs(salary1 - salary2),
       bonusDifference: Math.abs(bonus1 - bonus2),
 

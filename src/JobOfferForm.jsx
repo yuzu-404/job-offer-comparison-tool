@@ -32,12 +32,16 @@ function createEmptyOffer() {
         region: '',
         compensation: {
             salary: '',
-            bonus: ''
+            bonus: '',
+            stockEquity: '',
+            signingBonus: ''
         },
         benefits: {
-            healthInsurance: false,
-            retirementPlan: false,
-            paidTimeOff: ''
+            healthInsurance: null,
+            retirementPlan: null,
+            paidTimeOff: '',
+            employerMatch: null,
+            benefitsDetails: ''
         },
         workConditions: {
             workArrangement: '',
@@ -60,11 +64,14 @@ function normalizeOffer(offer) {
         region: offer?.region ?? '',
         compensation: {
             salary: offer?.compensation?.salary ?? offer?.salary ?? '',
-            bonus: offer?.compensation?.bonus ?? offer?.bonus ?? ''
+            bonus: offer?.compensation?.bonus ?? offer?.bonus ?? '',
+            stockEquity: offer?.compensation?.stockEquity ?? '',
+            signingBonus: offer?.compensation?.signingBonus ?? ''
         },
         benefits: {
             ...emptyOffer.benefits,
-            ...(typeof offer?.benefits === 'object' ? offer.benefits : {})
+            ...(typeof offer?.benefits === 'object' ? offer.benefits : {}),
+            employerMatch: offer?.benefits?.retirementPlan === true ? offer.benefits.employerMatch ?? null : null
         },
         workConditions: {
             ...emptyOffer.workConditions,
@@ -112,7 +119,9 @@ function updateNestedOffer(index, section, field, value) {
                             ...offer[section],
                             [field]: value,
                             ...(section === 'workConditions' && field === 'workArrangement' && value !== 'Hybrid'
-                                ? { inOfficeDays: null } : {})
+                                ? { inOfficeDays: null } : {}),
+                            ...(section === 'benefits' && field === 'retirementPlan' && value !== true
+                                ? { employerMatch: null } : {})
                         }
                     }
                     : offer
@@ -143,12 +152,16 @@ function saveOffers() {
                 offer.positionTitle.trim(),
                 new Compensation(
                     Number(offer.compensation.salary),
-                    Number(offer.compensation.bonus)
+                    Number(offer.compensation.bonus),
+                    Number(offer.compensation.stockEquity || 0),
+                    Number(offer.compensation.signingBonus || 0)
                 ),
                 new Benefits(
                     offer.benefits.healthInsurance,
                     offer.benefits.retirementPlan,
-                    Number(offer.benefits.paidTimeOff)
+                    Number(offer.benefits.paidTimeOff),
+                    offer.benefits.employerMatch == null || offer.benefits.employerMatch === '' ? null : Number(offer.benefits.employerMatch),
+                    offer.benefits.benefitsDetails.trim()
                 ),
                 new WorkConditions(
                     offer.workConditions.workArrangement,
@@ -287,41 +300,42 @@ function saveOffers() {
                 }}
             />
 
+            {['stockEquity', 'signingBonus'].map(field => (
+                <div key={field}>
+                    <label htmlFor={`${field}-${index}`}>
+                        {field === 'stockEquity' ? 'Annual stock / equity ($, optional)' : 'One-time signing bonus ($, optional)'}
+                    </label>
+                    <input id={`${field}-${index}`} type="text" inputMode="numeric"
+                        placeholder="0 if none" value={formatNumber(offer.compensation[field])}
+                        onChange={event => {
+                            const value = parseCurrencyInput(event.target.value)
+                            if (value !== null) updateNestedOffer(index, 'compensation', field, value)
+                        }} />
+                </div>
+            ))}
             <h3>Benefits</h3>
-
-            <label htmlFor={`healthInsurance-${index}`}>
-            <input
-                id={`healthInsurance-${index}`}
-                type="checkbox"
-                checked={offer.benefits.healthInsurance}
-                onChange={(event) =>
-                    updateNestedOffer(
-                        index,
-                        'benefits',
-                        'healthInsurance',
-                        event.target.checked
-                    )
-                }
-            />
-            Health Insurance
-            </label>
-
-            <label htmlFor={`retirementPlan-${index}`}>
-            <input
-                id={`retirementPlan-${index}`}
-                type="checkbox"
-                checked={offer.benefits.retirementPlan}
-                onChange={(event) =>
-                    updateNestedOffer(
-                        index,
-                        'benefits',
-                        'retirementPlan',
-                        event.target.checked
-                    )
-                }
-            />
-            Retirement Plan (e.g., 401(k))
-            </label>
+            {['healthInsurance', 'retirementPlan'].map(field => (
+                <div key={field}>
+                    <label htmlFor={`${field}-${index}`}>
+                        {field === 'healthInsurance' ? 'Health insurance' : 'Retirement plan (e.g., 401(k))'}
+                    </label>
+                    <select id={`${field}-${index}`} value={offer.benefits[field] == null ? '' : String(offer.benefits[field])}
+                        onChange={event => updateNestedOffer(index, 'benefits', field,
+                            event.target.value === '' ? null : event.target.value === 'true')}>
+                        <option value="">Not specified</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            ))}
+            {offer.benefits.retirementPlan === true && (
+                <>
+                    <label htmlFor={`employerMatch-${index}`}>Employer match (% of salary, optional)</label>
+                    <input id={`employerMatch-${index}`} type="number" min="0" max="100" step="any"
+                        value={offer.benefits.employerMatch ?? ''}
+                        onChange={event => updateNestedOffer(index, 'benefits', 'employerMatch', event.target.value)} />
+                </>
+            )}
 
             <label htmlFor={`paidTimeOff-${index}`}>
                 Annual Paid Time Off (Days):
@@ -343,6 +357,10 @@ function saveOffers() {
                 }
             />
 
+
+            <label htmlFor={`benefitsDetails-${index}`}>Additional benefits (optional)</label>
+            <textarea id={`benefitsDetails-${index}`} value={offer.benefits.benefitsDetails}
+                onChange={event => updateNestedOffer(index, 'benefits', 'benefitsDetails', event.target.value)} />
 
             <h3>Work Conditions</h3>
 
