@@ -53,6 +53,17 @@ export function validateJobOffer(offer) {
   } else {
     const hours = Number(offer.workConditions.hoursPerWeek);
 
+    const { workArrangement, inOfficeDays, flexibleHours } = offer.workConditions;
+    if (!isBlank(workArrangement) && !["Remote", "Hybrid", "On-site"].includes(workArrangement)) {
+      errors.push("Select a valid work arrangement.");
+    }
+    if (workArrangement === "Hybrid" && !isBlank(inOfficeDays) &&
+        (!Number.isInteger(Number(inOfficeDays)) || Number(inOfficeDays) < 0 || Number(inOfficeDays) > 7)) {
+      errors.push("In-office days must be a whole number from 0 to 7.");
+    }
+    if (flexibleHours != null && typeof flexibleHours !== "boolean") {
+      errors.push("Select a valid flexible hours option.");
+    }
     if (isBlank(offer.workConditions.workArrangement)) {
       errors.push("Work arrangement is required.");
     }

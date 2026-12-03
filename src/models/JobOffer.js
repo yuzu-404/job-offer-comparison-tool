@@ -9,8 +9,12 @@ class JobOffer {
         positionTitle = "",
         compensation = new Compensation(),
         benefits = new Benefits(),
-        workConditions = new WorkConditions()
+        workConditions = new WorkConditions(),
+        city = "",
+        region = ""
     ) {
+        this.city = city;
+        this.region = region;
         this.companyName = companyName;
         this.positionTitle = positionTitle;
         this.compensation = compensation;

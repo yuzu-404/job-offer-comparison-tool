@@ -44,6 +44,10 @@ export class OfferComparison {
       salaryDifference: Math.abs(salary1 - salary2),
       bonusDifference: Math.abs(bonus1 - bonus2),
 
+      location: {
+        offer1: { city: this.offer1.city ?? "", region: this.offer1.region ?? "" },
+        offer2: { city: this.offer2.city ?? "", region: this.offer2.region ?? "" }
+      },
       benefits: {
         offer1: this.offer1.benefits,
         offer2: this.offer2.benefits

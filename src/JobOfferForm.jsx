@@ -28,6 +28,8 @@ function createEmptyOffer() {
     return {
         companyName: '',
         positionTitle: '',
+        city: '',
+        region: '',
         compensation: {
             salary: '',
             bonus: ''
@@ -39,7 +41,11 @@ function createEmptyOffer() {
         },
         workConditions: {
             workArrangement: '',
-            hoursPerWeek: ''
+            hoursPerWeek: '',
+            inOfficeDays: null,
+            flexibleHours: null,
+            companyCulture: '',
+            careerGrowth: ''
         }
     }
 }
@@ -50,6 +56,8 @@ function normalizeOffer(offer) {
     return {
         companyName: offer?.companyName ?? offer?.company ?? '',
         positionTitle: offer?.positionTitle ?? '',
+        city: offer?.city ?? '',
+        region: offer?.region ?? '',
         compensation: {
             salary: offer?.compensation?.salary ?? offer?.salary ?? '',
             bonus: offer?.compensation?.bonus ?? offer?.bonus ?? ''
@@ -102,7 +110,9 @@ function updateNestedOffer(index, section, field, value) {
                         ...offer,
                         [section]: {
                             ...offer[section],
-                            [field]: value
+                            [field]: value,
+                            ...(section === 'workConditions' && field === 'workArrangement' && value !== 'Hybrid'
+                                ? { inOfficeDays: null } : {})
                         }
                     }
                     : offer
@@ -142,8 +152,15 @@ function saveOffers() {
                 ),
                 new WorkConditions(
                     offer.workConditions.workArrangement,
-                    Number(offer.workConditions.hoursPerWeek)
-                )
+                    Number(offer.workConditions.hoursPerWeek),
+                    offer.workConditions.inOfficeDays == null || offer.workConditions.inOfficeDays === ''
+                        ? null : Number(offer.workConditions.inOfficeDays),
+                    offer.workConditions.flexibleHours,
+                    offer.workConditions.companyCulture.trim(),
+                    offer.workConditions.careerGrowth.trim()
+                ),
+                offer.city.trim(),
+                offer.region.trim()
             )
         )
 
@@ -191,6 +208,53 @@ function saveOffers() {
                     updateOffer(index, 'positionTitle', event.target.value)
                 }
             />
+
+            <h3>Job Location</h3>
+            {['city', 'region'].map(field => (
+                <div key={field}>
+                    <label htmlFor={`${field}-${index}`}>
+                        {field === 'city' ? 'City' : 'State / Region'} (optional)
+                    </label>
+                    <input id={`${field}-${index}`} type="text"
+                        value={offer[field]}
+                        onChange={event => updateOffer(index, field, event.target.value)} />
+                </div>
+            ))}
+
+            <label htmlFor={`workArrangement-${index}`}>
+                Work Arrangement:
+            </label>
+            <select
+                id={`workArrangement-${index}`}
+                value={offer.workConditions.workArrangement}
+                onChange={(event) =>
+                    updateNestedOffer(
+                        index,
+                        'workConditions',
+                        'workArrangement',
+                        event.target.value
+                    )
+                }
+            >
+                <option value="">Select work arrangement</option>
+                <option value="On-site">On-site</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Remote">Remote</option>
+            </select>
+
+            {offer.workConditions.workArrangement === 'Hybrid' && (
+                <>
+                    <label htmlFor={`inOfficeDays-${index}`}>Required in-office days per week (optional)</label>
+                    <select id={`inOfficeDays-${index}`}
+                        value={offer.workConditions.inOfficeDays ?? ''}
+                        onChange={event => updateNestedOffer(index, 'workConditions', 'inOfficeDays',
+                            event.target.value === '' ? null : Number(event.target.value))}>
+                        <option value="">Not specified</option>
+                        {[0, 1, 2, 3, 4, 5, 6, 7].map(days => <option key={days} value={days}>{days}</option>)}
+                    </select>
+                </>
+            )}
+            <h3>Compensation</h3>
 
             <label htmlFor={`salary-${index}`}>Annual Salary ($):</label>
             <input
@@ -282,27 +346,6 @@ function saveOffers() {
 
             <h3>Work Conditions</h3>
 
-            <label htmlFor={`workArrangement-${index}`}>
-                Work Arrangement:
-            </label>
-            <select
-                id={`workArrangement-${index}`}
-                value={offer.workConditions.workArrangement}
-                onChange={(event) =>
-                    updateNestedOffer(
-                        index,
-                        'workConditions',
-                        'workArrangement',
-                        event.target.value
-                    )
-                }
-            >
-                <option value="">Select work arrangement</option>
-                <option value="On-site">On-site</option>
-                <option value="Hybrid">Hybrid</option>
-                <option value="Remote">Remote</option>
-            </select>
-
             <label htmlFor={`hoursPerWeek-${index}`}>
                 Expected Weekly Working Hours:
             </label>
@@ -324,6 +367,25 @@ function saveOffers() {
                 }
             />
 
+
+            <label htmlFor={`flexibleHours-${index}`}>Flexible working hours (optional)</label>
+            <select id={`flexibleHours-${index}`}
+                value={offer.workConditions.flexibleHours == null ? '' : String(offer.workConditions.flexibleHours)}
+                onChange={event => updateNestedOffer(index, 'workConditions', 'flexibleHours',
+                    event.target.value === '' ? null : event.target.value === 'true')}>
+                <option value="">Not specified</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+            </select>
+            {['companyCulture', 'careerGrowth'].map(field => (
+                <div key={field}>
+                    <label htmlFor={`${field}-${index}`}>
+                        {field === 'companyCulture' ? 'Company culture' : 'Career growth opportunities'} (optional)
+                    </label>
+                    <textarea id={`${field}-${index}`} value={offer.workConditions[field]}
+                        onChange={event => updateNestedOffer(index, 'workConditions', field, event.target.value)} />
+                </div>
+            ))}
 
                 </section>
             ))}
