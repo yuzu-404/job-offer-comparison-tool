@@ -1,8 +1,10 @@
 class Benefits {
-  constructor(healthInsurance = false, retirementPlan = false, paidTimeOff = 0) {
+  constructor(healthInsurance = null, retirementPlan = null, paidTimeOff = 0, employerMatch = null, benefitsDetails = "") {
     this.healthInsurance = healthInsurance;
     this.retirementPlan = retirementPlan;
     this.paidTimeOff = paidTimeOff;
+    this.employerMatch = retirementPlan === true ? employerMatch : null;
+    this.benefitsDetails = benefitsDetails;
   }
 }
 
