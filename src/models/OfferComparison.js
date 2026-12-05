@@ -1,4 +1,3 @@
-
 /*
  * TEAM-29: OfferComparison
  * Compares the salary, bonus, benefits, and work conditions
@@ -39,20 +38,38 @@ export class OfferComparison {
     const salary2 = Number(this.offer2.compensation.salary);
     const bonus1 = Number(this.offer1.compensation.bonus);
     const bonus2 = Number(this.offer2.compensation.bonus);
+    const stockEquity1 = Number(this.offer1.compensation.stockEquity ?? 0);
+    const stockEquity2 = Number(this.offer2.compensation.stockEquity ?? 0);
 
     return {
       salaryDifference: Math.abs(salary1 - salary2),
       bonusDifference: Math.abs(bonus1 - bonus2),
+      stockEquityDifference: Math.abs(stockEquity1 - stockEquity2),
+
+      compensation: {
+        offer1: {
+          salary: salary1,
+          bonus: bonus1,
+          stockEquity: stockEquity1,
+          total: salary1 + bonus1 + stockEquity1,
+        },
+        offer2: {
+          salary: salary2,
+          bonus: bonus2,
+          stockEquity: stockEquity2,
+          total: salary2 + bonus2 + stockEquity2,
+        },
+      },
 
       benefits: {
         offer1: this.offer1.benefits,
-        offer2: this.offer2.benefits
+        offer2: this.offer2.benefits,
       },
 
       workConditions: {
         offer1: this.offer1.workConditions,
-        offer2: this.offer2.workConditions
-      }
+        offer2: this.offer2.workConditions,
+      },
     };
   }
 }

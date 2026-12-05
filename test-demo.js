@@ -8,7 +8,8 @@ const offer1 = {
     positionTitle: "Software Engineer",
     compensation: {
         salary: 100000,
-        bonus: 10000
+        bonus: 10000,
+        stockEquity: 25000
     },
     benefits: {
         healthInsurance: true,
@@ -25,7 +26,8 @@ const offer2 = {
     positionTitle: "Software Engineer",
     compensation: {
         salary: 120000,
-        bonus: 5000
+        bonus: 5000,
+        stockEquity: 40000
     },
     benefits: {
         healthInsurance: true,
