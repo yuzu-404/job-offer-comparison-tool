@@ -5,6 +5,7 @@ import Benefits from "./models/Benefits";
 import WorkConditions from "./models/WorkConditions";
 import { getFormErrors } from "./utils/formValidation.js";
 import { OfferComparison } from "./models/OfferComparison.js";
+import ComparisonResults from './ComparisonResults';
 
 function formatNumber(value) {
   const digits = String(value ?? "");
@@ -84,6 +85,8 @@ function JobOfferForm() {
     return [createEmptyOffer(), createEmptyOffer()];
   });
 
+  const [comparisonResults, setComparisonResults] = useState(null);
+  const [comparedOffers, setComparedOffers] = useState(null);
   function updateOffer(index, field, value) {
     setOffers((previousOffers) =>
       previousOffers.map((offer, i) =>
@@ -131,7 +134,8 @@ function JobOfferForm() {
           offer.positionTitle.trim(),
           new Compensation(
             Number(offer.compensation.salary),
-            Number(offer.compensation.bonus),Number(offer.compensation.stockEquity || 0)
+            Number(offer.compensation.bonus),
+            Number(offer.compensation.stockEquity || 0),
           ),
           new Benefits(
             offer.benefits.healthInsurance,
@@ -147,11 +151,10 @@ function JobOfferForm() {
 
     try {
       localStorage.setItem("jobOffers", JSON.stringify(jobOffers));
-      console.log("Saved Job Offers:", jobOffers);
       const comparison = new OfferComparison(jobOffers[0], jobOffers[1]);
       const results = comparison.compareOffers();
-      console.log("Comparison Results:", results);
-      alert("Job offers saved successfully!");
+      setComparedOffers(jobOffers);
+      setComparisonResults(results);
     } catch (error) {
       console.error("Unable to save job offers:", error);
       alert("Unable to save job offers. Please try again.");
@@ -345,9 +348,10 @@ function JobOfferForm() {
         ))}
       </div>
 
-      <button type="button" onClick={saveOffers}>
-        Save Offers
+      <button type="button" className="compare-offers-button" onClick={saveOffers}>
+        Compare Offers
       </button>
+      <ComparisonResults offers={comparedOffers} results={comparisonResults} />
     </div>
   );
 }
