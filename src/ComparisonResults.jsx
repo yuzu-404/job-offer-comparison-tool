@@ -179,7 +179,7 @@ function ComparisonResults({ offers, results, priorities = [] }) {
       value1: textValue(offer1.workConditions.careerGrowth),
       value2: textValue(offer2.workConditions.careerGrowth)
     }
-  
+   ];
   const renderOfferRows = (rows, highlighted = false) =>
     rows.map((row) => (
       <PriorityComparisonRow
