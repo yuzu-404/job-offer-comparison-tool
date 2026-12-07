@@ -6,6 +6,7 @@ import WorkConditions from './models/WorkConditions'
 import { getFormErrors } from './utils/formValidation.js'
 import { OfferComparison } from './models/OfferComparison.js'
 import PrioritySelection from './PrioritySelection'
+import PriorityComparison from './PriorityComparison'
 
 function formatNumber(value) {
     const digits = String(value ?? '')
@@ -70,6 +71,8 @@ function normalizeOffer(offer) {
 
 function JobOfferForm() {
     const [priorities, setPriorities] = useState([])
+    const [comparedOffers, setComparedOffers] = useState(null)
+
     const [offers, setOffers] = useState(() => {
         try {
             const savedOffers = JSON.parse(
@@ -86,7 +89,7 @@ function JobOfferForm() {
         return [createEmptyOffer(), createEmptyOffer()]
     })
 
-function updateOffer(index, field, value) {
+    function updateOffer(index, field, value) {
         setOffers(previousOffers =>
             previousOffers.map((offer, i) =>
                 i === index
@@ -96,7 +99,7 @@ function updateOffer(index, field, value) {
         )
     }
 
-function updateNestedOffer(index, section, field, value) {
+    function updateNestedOffer(index, section, field, value) {
         setOffers(previousOffers =>
             previousOffers.map((offer, i) =>
                 i === index
@@ -112,17 +115,16 @@ function updateNestedOffer(index, section, field, value) {
         )
     }
 
-function saveOffers() {
+    function saveOffers() {
         const errors = []
 
         offers.forEach((offer, index) => {
-    const offerErrors = getFormErrors(offer)
+            const offerErrors = getFormErrors(offer)
 
-    offerErrors.forEach(error => {
-        errors.push(`Job Offer ${index + 1}: ${error}`)
-    })
-})
-        
+            offerErrors.forEach(error => {
+                errors.push(`Job Offer ${index + 1}: ${error}`)
+            })
+        })
 
         if (errors.length > 0) {
             alert(errors.join('\n'))
@@ -151,10 +153,20 @@ function saveOffers() {
 
         try {
             localStorage.setItem('jobOffers', JSON.stringify(jobOffers))
+
             console.log('Saved Job Offers:', jobOffers)
-            const comparison = new OfferComparison(jobOffers[0], jobOffers[1])
+
+            const comparison = new OfferComparison(
+                jobOffers[0],
+                jobOffers[1]
+            )
+
             const results = comparison.compareOffers()
+
             console.log('Comparison Results:', results)
+
+            setComparedOffers(jobOffers)
+
             alert('Job offers saved successfully!')
         } catch (error) {
             console.error('Unable to save job offers:', error)
@@ -162,193 +174,232 @@ function saveOffers() {
         }
     }
 
-
     return (
         <div className="job-offer-page">
             <h1>Job Offer Evaluation Tool</h1>
+
             <p>Enter the details of two job offers to compare them.</p>
+
             <PrioritySelection
-            priorities={priorities}
-            setPriorities={setPriorities}
+                priorities={priorities}
+                setPriorities={setPriorities}
             />
 
             <div className="offers-grid">
                 {offers.map((offer, index) => (
                     <section key={index} className="offer-card">
+
                         <h2>Job Offer {index + 1}</h2>
 
+                        <label htmlFor={`company-${index}`}>
+                            Company Name:
+                        </label>
 
-            <label htmlFor={`company-${index}`}>Company Name:</label>
-            <input
-                id={`company-${index}`}
-                type="text"
-                value={offer.companyName}
-                onChange={(event) =>
-                    updateOffer(index, 'companyName', event.target.value)
-                }
-            />
+                        <input
+                            id={`company-${index}`}
+                            type="text"
+                            value={offer.companyName}
+                            onChange={(event) =>
+                                updateOffer(
+                                    index,
+                                    'companyName',
+                                    event.target.value
+                                )
+                            }
+                        />
 
-            <label htmlFor={`position-${index}`}>Position Title:</label>
-            <input
-                id={`position-${index}`}
-                type="text"
-                value={offer.positionTitle}
-                onChange={(event) =>
-                    updateOffer(index, 'positionTitle', event.target.value)
-                }
-            />
+                        <label htmlFor={`position-${index}`}>
+                            Position Title:
+                        </label>
 
-            <label htmlFor={`salary-${index}`}>Annual Salary ($):</label>
-            <input
-                id={`salary-${index}`}
-                type="text"
-                inputMode="numeric"
-                value={formatNumber(offer.compensation.salary)}
-                onChange={(event) => {
-                    const value = parseCurrencyInput(event.target.value)
+                        <input
+                            id={`position-${index}`}
+                            type="text"
+                            value={offer.positionTitle}
+                            onChange={(event) =>
+                                updateOffer(
+                                    index,
+                                    'positionTitle',
+                                    event.target.value
+                                )
+                            }
+                        />
 
-                    if (value !== null) {
-                        updateNestedOffer(index, 'compensation', 'salary', value)
-                    }
-                }}
-            />
+                        <label htmlFor={`salary-${index}`}>
+                            Annual Salary ($):
+                        </label>
 
-            <label htmlFor={`bonus-${index}`}>Annual Bonus ($):</label>
-            <input
-                id={`bonus-${index}`}
-                type="text"
-                inputMode="numeric"
-                placeholder="Enter 0 if none"
-                value={formatNumber(offer.compensation.bonus)}
-                onChange={(event) => {
-                    const value = parseCurrencyInput(event.target.value)
+                        <input
+                            id={`salary-${index}`}
+                            type="text"
+                            inputMode="numeric"
+                            value={formatNumber(offer.compensation.salary)}
+                            onChange={(event) => {
+                                const value = parseCurrencyInput(
+                                    event.target.value
+                                )
 
-                    if (value !== null) {
-                        updateNestedOffer(index, 'compensation', 'bonus', value)
-                    }
-                }}
-            />
+                                if (value !== null) {
+                                    updateNestedOffer(
+                                        index,
+                                        'compensation',
+                                        'salary',
+                                        value
+                                    )
+                                }
+                            }}
+                        />
 
-            <h3>Benefits</h3>
+                        <label htmlFor={`bonus-${index}`}>
+                            Annual Bonus ($):
+                        </label>
 
-            <label htmlFor={`healthInsurance-${index}`}>
-            <input
-                id={`healthInsurance-${index}`}
-                type="checkbox"
-                checked={offer.benefits.healthInsurance}
-                onChange={(event) =>
-                    updateNestedOffer(
-                        index,
-                        'benefits',
-                        'healthInsurance',
-                        event.target.checked
-                    )
-                }
-            />
-            Health Insurance
-            </label>
+                        <input
+                            id={`bonus-${index}`}
+                            type="text"
+                            inputMode="numeric"
+                            placeholder="Enter 0 if none"
+                            value={formatNumber(offer.compensation.bonus)}
+                            onChange={(event) => {
+                                const value = parseCurrencyInput(
+                                    event.target.value
+                                )
 
-            <label htmlFor={`retirementPlan-${index}`}>
-            <input
-                id={`retirementPlan-${index}`}
-                type="checkbox"
-                checked={offer.benefits.retirementPlan}
-                onChange={(event) =>
-                    updateNestedOffer(
-                        index,
-                        'benefits',
-                        'retirementPlan',
-                        event.target.checked
-                    )
-                }
-            />
-            Retirement Plan (e.g., 401(k))
-            </label>
+                                if (value !== null) {
+                                    updateNestedOffer(
+                                        index,
+                                        'compensation',
+                                        'bonus',
+                                        value
+                                    )
+                                }
+                            }}
+                        />
 
-            <label htmlFor={`paidTimeOff-${index}`}>
-                Annual Paid Time Off (Days):
-            </label>
-            <input
-                id={`paidTimeOff-${index}`}
-                type="number"
-                min="0"
-                step="1"
-                placeholder="Enter 0 if none"
-                value={offer.benefits.paidTimeOff}
-                onChange={(event) =>
-                    updateNestedOffer(
-                        index,
-                        'benefits',
-                        'paidTimeOff',
-                        event.target.value
-                    )
-                }
-            />
+                        <h3>Benefits</h3>
 
+                        <label htmlFor={`healthInsurance-${index}`}>
+                            <input
+                                id={`healthInsurance-${index}`}
+                                type="checkbox"
+                                checked={offer.benefits.healthInsurance}
+                                onChange={(event) =>
+                                    updateNestedOffer(
+                                        index,
+                                        'benefits',
+                                        'healthInsurance',
+                                        event.target.checked
+                                    )
+                                }
+                            />
+                            Health Insurance
+                        </label>
 
-            <h3>Work Conditions</h3>
+                        <label htmlFor={`retirementPlan-${index}`}>
+                            <input
+                                id={`retirementPlan-${index}`}
+                                type="checkbox"
+                                checked={offer.benefits.retirementPlan}
+                                onChange={(event) =>
+                                    updateNestedOffer(
+                                        index,
+                                        'benefits',
+                                        'retirementPlan',
+                                        event.target.checked
+                                    )
+                                }
+                            />
+                            Retirement Plan (e.g., 401(k))
+                        </label>
 
-            <label htmlFor={`workArrangement-${index}`}>
-                Work Arrangement:
-            </label>
-            <select
-                id={`workArrangement-${index}`}
-                value={offer.workConditions.workArrangement}
-                onChange={(event) =>
-                    updateNestedOffer(
-                        index,
-                        'workConditions',
-                        'workArrangement',
-                        event.target.value
-                    )
-                }
+                        <label htmlFor={`paidTimeOff-${index}`}>
+                            Annual Paid Time Off (Days):
+                        </label>
+
+                        <input
+                            id={`paidTimeOff-${index}`}
+                            type="number"
+                            min="0"
+                            step="1"
+                            placeholder="Enter 0 if none"
+                            value={offer.benefits.paidTimeOff}
+                            onChange={(event) =>
+                                updateNestedOffer(
+                                    index,
+                                    'benefits',
+                                    'paidTimeOff',
+                                    event.target.value
+                                )
+                            }
+                        />
+
+                        <h3>Work Conditions</h3>
+
+                        <label htmlFor={`workArrangement-${index}`}>
+                            Work Arrangement:
+                        </label>
+
+                        <select
+                            id={`workArrangement-${index}`}
+                            value={offer.workConditions.workArrangement}
+                            onChange={(event) =>
+                                updateNestedOffer(
+                                    index,
+                                    'workConditions',
+                                    'workArrangement',
+                                    event.target.value
+                                )
+                            }
+                        >
+                            <option value="">
+                                Select work arrangement
+                            </option>
+                            <option value="On-site">On-site</option>
+                            <option value="Hybrid">Hybrid</option>
+                            <option value="Remote">Remote</option>
+                        </select>
+
+                        <label htmlFor={`hoursPerWeek-${index}`}>
+                            Expected Weekly Working Hours:
+                        </label>
+
+                        <input
+                            id={`hoursPerWeek-${index}`}
+                            type="number"
+                            min="1"
+                            max="168"
+                            step="1"
+                            placeholder="e.g., 40"
+                            value={offer.workConditions.hoursPerWeek}
+                            onChange={(event) =>
+                                updateNestedOffer(
+                                    index,
+                                    'workConditions',
+                                    'hoursPerWeek',
+                                    event.target.value
+                                )
+                            }
+                        />
+
+                    </section>
+                ))}
+            </div>
+
+            <button
+                type="button"
+                onClick={saveOffers}
             >
-                <option value="">Select work arrangement</option>
-                <option value="On-site">On-site</option>
-                <option value="Hybrid">Hybrid</option>
-                <option value="Remote">Remote</option>
-            </select>
+                Save Offers
+            </button>
 
-            <label htmlFor={`hoursPerWeek-${index}`}>
-                Expected Weekly Working Hours:
-            </label>
-            <input
-                id={`hoursPerWeek-${index}`}
-                type="number"
-                min="1"
-                max="168"
-                step="1"
-                placeholder="e.g., 40"
-                value={offer.workConditions.hoursPerWeek}
-                onChange={(event) =>
-                    updateNestedOffer(
-                        index,
-                        'workConditions',
-                        'hoursPerWeek',
-                        event.target.value
-                    )
-                }
-            />
-
-
-                </section>
-            ))}
+            {comparedOffers && (
+                <PriorityComparison
+                    offers={comparedOffers}
+                    priorities={priorities}
+                />
+            )}
         </div>
-
-        <button
-            type="button"
-            onClick={saveOffers}
-        >
-            Save Offers
-        </button>
-    </div>
     )
 }
 
 export default JobOfferForm
-
-
-
-
-
-        
