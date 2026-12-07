@@ -473,3 +473,30 @@ textarea:focus {
 .company-suggestions li span { min-width: 0; overflow-wrap: anywhere; }
 .company-suggestions li:hover, .company-suggestions li[aria-selected="true"] { background: #FFF0D6; }
 .company-suggestions strong { color: #92400E; background: #FDE7BF; padding: 3px 6px; border-radius: 4px; flex-shrink: 0; }
+
+
+/* Sprint 2 integration: comparison results and personal priorities only. */
+.job-offer-page .priority-selection, .job-offer-page .comparison-results {
+  margin: 24px 0; padding: 20px; border: 1px solid var(--offer-line);
+  border-radius: 12px; background: var(--offer-surface); color: var(--offer-ink);
+}
+.job-offer-page .priority-selection h2, .job-offer-page .comparison-results h2 {
+  color: var(--offer-ink); margin: 0 0 10px;
+}
+.priority-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 16px 0; }
+.job-offer-page .priority-option { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid var(--offer-line); border-radius: 8px; cursor: pointer; }
+.job-offer-page .priority-option:has(input:checked) { background: #FFF0D6; border-color: var(--offer-accent); }
+.job-offer-page .priority-option input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 3px 0 0; flex: 0 0 18px; accent-color: var(--offer-accent); }
+.priority-content { display: flex; flex-direction: column; gap: 4px; }
+.priority-content small, .priority-footer { color: var(--offer-muted); font-weight: 400; }
+.priority-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.comparison-results { overflow-x: auto; }
+.comparison-results .comparison-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 16px 0; }
+.comparison-results th, .comparison-results td { padding: 12px; border: 1px solid var(--offer-line); text-align: left; overflow-wrap: anywhere; vertical-align: top; }
+.comparison-results thead th { background: #F6EDE0; color: var(--offer-ink); }
+.comparison-results .comparison-table-title th { color: var(--offer-accent); }
+.comparison-results .highlighted-priority { background: #FFF0D6; }
+.priority-marker { display: inline-block; color: var(--offer-accent); font-size: 12px; }
+.comparison-winner { font-weight: 600; }
+.comparison-badge { display: inline-block; margin-left: 6px; padding: 2px 6px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 12px; }
+.comparison-difference td { font-weight: 600; }

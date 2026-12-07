@@ -5,6 +5,8 @@ import Benefits from './models/Benefits'
 import WorkConditions from './models/WorkConditions'
 import { getFormErrors } from './utils/formValidation.js'
 import { OfferComparison } from './models/OfferComparison.js'
+import ComparisonResults from './ComparisonResults'
+import PrioritySelection from './PrioritySelection'
 import { getCompanyTicker, searchCompanies } from './utils/companyTicker.js';
 
 function OfferIcon({ name }) {
@@ -168,6 +170,9 @@ function normalizeOffer(offer) {
 }
 
 function JobOfferForm() {
+    const [priorities, setPriorities] = useState([])
+    const [comparedOffers, setComparedOffers] = useState(null)
+    const [comparisonResults, setComparisonResults] = useState(null)
     const [submitted, setSubmitted] = useState(false)
     const [collapsed, setCollapsed] = useState({})
     const [notice, setNotice] = useState('')
@@ -189,6 +194,8 @@ function JobOfferForm() {
     })
 
 function updateOffer(index, field, value) {
+        setComparedOffers(null)
+        setComparisonResults(null)
         setSaveState('dirty')
         setNotice('')
         setOffers(previousOffers =>
@@ -201,6 +208,8 @@ function updateOffer(index, field, value) {
     }
 
 function updateNestedOffer(index, section, field, value) {
+        setComparedOffers(null)
+        setComparisonResults(null)
         setSaveState('dirty')
         setNotice('')
         setOffers(previousOffers =>
@@ -223,6 +232,8 @@ function updateNestedOffer(index, section, field, value) {
     }
 
 function saveOffers() {
+        setComparedOffers(null)
+        setComparisonResults(null)
         setSubmitted(true)
         setNotice('')
         if (offers.some(offer => getFormErrors(offer).length)) {
@@ -280,6 +291,8 @@ function saveOffers() {
             const comparison = new OfferComparison(jobOffers[0], jobOffers[1])
             const results = comparison.compareOffers()
             console.log('Comparison Results:', results)
+            setComparedOffers(jobOffers)
+            setComparisonResults(results)
         } catch (error) {
             console.error('Unable to calculate comparison:', error)
             setNotice('Offers saved, but comparison could not be calculated.')
@@ -291,6 +304,8 @@ function saveOffers() {
         if (!window.confirm(sample ? 'Replace the current draft with fictional sample offers?' : 'Clear both offer drafts? Previously saved offers remain until you save again.')) return
         setCollapsed({})
         setSaveState('dirty')
+        setComparedOffers(null)
+        setComparisonResults(null)
         setOffers(sample ? createSamples() : [createEmptyOffer(), createEmptyOffer()])
         setSubmitted(false)
         setNotice(sample ? 'Fictional sample offers loaded. Save to keep them.' : 'Draft cleared. Previously saved offers are unchanged.')
@@ -328,6 +343,7 @@ function saveOffers() {
 
     return <main className="job-offer-page">
         <header className="offer-header"><CareerAccent/><div className="offer-hero-icon"><OfferIcon name="briefcase"/></div><div className="offer-hero-copy"><span className="offer-eyebrow">CAREER DECISIONS / OFFER EVALUATION</span><h1>Job Offer Evaluation Tool</h1><p>Compare compensation, benefits and work conditions side by side.</p></div></header>
+        <PrioritySelection priorities={priorities} setPriorities={setPriorities} />
         <form noValidate onSubmit={e => {e.preventDefault(); saveOffers()}}>
             <div className="offer-toolbar"><p><span className="required-mark">*</span> Required fields</p><div className="offer-actions"><button type="button" onClick={() => replaceDraft(true)}><OfferIcon name="load"/>Load sample offers</button><button type="button" onClick={() => replaceDraft(false)}><OfferIcon name="reset"/>Reset form</button></div></div>
             <div className="offer-matrix offer-centric">
@@ -351,9 +367,10 @@ function saveOffers() {
                     })}
                 </article>)}
             </div>
-            <footer className={`offer-footer save-${saveState}`}><div className="save-feedback" role="status" aria-live="polite"><strong>{saveState === 'saved' ? '✓ Both offers saved successfully!' : saveState === 'error' ? 'Offers not saved' : saveState === 'dirty' ? 'Unsaved changes' : 'Save your offers'}</strong><p>{saveState === 'saved' ? (notice === 'Both offers saved successfully!' ? 'Your latest offer details are saved in this browser.' : notice) : notice || (saveState === 'dirty' ? 'Save to keep your latest changes.' : 'Offers are saved locally in this browser.')}</p></div><button className="offer-primary" type="submit">{saveState === 'saved' ? '✓ Offers Saved' : 'Save Offers'}</button></footer>
+            <footer className={`offer-footer save-${saveState}`}><div className="save-feedback" role="status" aria-live="polite"><strong>{saveState === 'saved' ? '✓ Both offers saved successfully!' : saveState === 'error' ? 'Offers not saved' : saveState === 'dirty' ? 'Unsaved changes' : 'Save your offers'}</strong><p>{saveState === 'saved' ? (notice === 'Both offers saved successfully!' ? 'Your latest offer details are saved in this browser.' : notice) : notice || (saveState === 'dirty' ? 'Save to keep your latest changes.' : 'Offers are saved locally in this browser.')}</p></div><button className="offer-primary" type="submit">{saveState === 'saved' ? '✓ Offers Saved' : 'Compare Offers'}</button></footer>
             {errors.some(list => list.length > 0) && <div className="offer-error-summary" role="alert">{errors.map((list,index) => list.length > 0 && <div key={index}><strong>Offer {index+1}</strong><ul>{list.map(message => <li key={message}>{message}</li>)}</ul></div>)}</div>}
         </form>
+        <ComparisonResults offers={comparedOffers} results={comparisonResults} priorities={priorities} />
     </main>
 }
 

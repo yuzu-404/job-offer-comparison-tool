@@ -48,14 +48,16 @@ export class OfferComparison {
         }
       }
       const annualTotal = Number(salary) + Number(bonus) + Number(stockEquity);
-      return { stockEquity: Number(stockEquity), signingBonus: Number(signingBonus),
-        annualTotal, firstYearTotal: annualTotal + Number(signingBonus) };
+      return { salary: Number(salary), bonus: Number(bonus),
+        stockEquity: Number(stockEquity), signingBonus: Number(signingBonus),
+        total: annualTotal, annualTotal, firstYearTotal: annualTotal + Number(signingBonus) };
     });
 
     return {
       compensation: { offer1: compensation[0], offer2: compensation[1] },
       salaryDifference: Math.abs(salary1 - salary2),
       bonusDifference: Math.abs(bonus1 - bonus2),
+      stockEquityDifference: Math.abs(compensation[0].stockEquity - compensation[1].stockEquity),
 
       location: {
         offer1: { city: this.offer1.city ?? "", region: this.offer1.region ?? "" },
