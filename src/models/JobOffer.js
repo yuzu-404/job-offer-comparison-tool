@@ -20,7 +20,8 @@ class JobOffer {
 
     getTotalCompensation() {
         return Number(this.compensation.salary) +
-               Number(this.compensation.bonus);
+               Number(this.compensation.bonus) +
+               Number(this.compensation.stockEquity ?? 0);
     }
 }
 
