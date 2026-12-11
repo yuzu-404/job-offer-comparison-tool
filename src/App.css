@@ -288,3 +288,215 @@ textarea:focus {
     padding: 16px;
   }
 }
+
+/* TEAM-43: scoped offer evaluation interface */
+.job-offer-page {
+  --offer-ink: #292524;
+  --offer-muted: #62564A;
+  --offer-line: #E6D5BD;
+  --offer-surface: #FFFFFF;
+  --offer-accent: #B45309;
+  color-scheme: light;
+  color: var(--offer-ink);
+  background: #E9EDF2;
+  font-family: 'Poppins', system-ui, sans-serif;
+  text-align: left;
+  padding: clamp(16px, 4vw, 40px);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.job-offer-page * { box-sizing: border-box; }
+.offer-header { margin-bottom: 28px; }
+.offer-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: var(--offer-accent); }
+.job-offer-page h1 { font-size: clamp(26px, 4vw, 40px); color: var(--offer-ink); margin: 10px 0; letter-spacing: -1px; }
+.offer-header p, .offer-toolbar p, .offer-footer p { color: var(--offer-muted); }
+.offer-toolbar, .offer-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.offer-toolbar { margin-bottom: 18px; }
+.offer-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.job-offer-page button { margin: 0; padding: 11px 17px; min-height: 44px; border: 1px solid #A99B8B; border-radius: 8px; background: white; color: var(--offer-ink); font: 500 14px/1.4 'Poppins', sans-serif; cursor: pointer; }
+.job-offer-page button:hover { background: #FFF0D6; }
+.job-offer-page .offer-primary { background: var(--offer-accent); color: white; border-color: var(--offer-accent); min-width: 160px; }
+.job-offer-page .offer-primary:hover { background: #92400E; }
+.offer-matrix { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.offer-heading { background: #FDE7BF; border: 1px solid #E8B96D; border-radius: 12px; padding: 16px 20px; min-width: 0; }
+.offer-heading span { color: var(--offer-accent); font-size: 11px; font-weight: 600; letter-spacing: 1px; }
+.offer-heading h2 { color: var(--offer-ink); font: 700 22px/1.4 'Poppins',sans-serif; margin: 4px 0 0; overflow-wrap: anywhere; }
+.offer-section { grid-column: 1 / -1; border: 1px solid var(--offer-line); background: var(--offer-surface); border-radius: 12px; overflow: hidden; }
+.offer-section h3 { margin: 0; padding: 13px 20px; font-size: 16px; background: #F6EDE0; border-bottom: 1px solid var(--offer-line); }
+.offer-section h3 span { color: var(--offer-accent); font-size: 12px; margin-right: 8px; }
+.offer-field-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.offer-cell { padding: 10px 20px; min-width: 0; }
+.offer-cell + .offer-cell { border-left: 1px solid var(--offer-line); }
+.offer-field-row:last-child .offer-cell { padding-bottom: 20px; }
+.job-offer-page label { margin: 0 0 6px; font-weight: 600; color: var(--offer-ink); }
+.required-mark { color: #a52232; }
+.optional-mark { font-size: 11px; font-weight: 400; color: var(--offer-muted); margin-left: 4px; }
+.job-offer-page input, .job-offer-page select, .job-offer-page textarea, .not-applicable { display: block; width: 100%; min-width: 0; margin: 0; padding: 10px 12px; min-height: 44px; border: 1px solid #A99B8B; border-radius: 8px; background: white; color: var(--offer-ink); font: 400 16px/1.4 'Poppins',system-ui,sans-serif; }
+.job-offer-page textarea { height: auto; min-height: 88px; resize: vertical; }
+.job-offer-page :is(input,select,textarea,button):focus-visible { outline: 2px solid var(--offer-accent); outline-offset: 2px; box-shadow: none; }
+.not-applicable { background: #F5F0E9; color: var(--offer-muted); border-style: dashed; }
+.field-hint { display: block; color: var(--offer-muted); margin-top: 5px; }
+.job-offer-page [aria-invalid='true'] { border-color: #b42335; }
+.field-error, .offer-error-summary { color: #9c2030; font-size: 13px; margin-top: 6px; }
+.offer-error-summary { padding: 16px; border: 1px solid #e4b1b7; background: #FFFFFF; border-radius: 8px; margin-top: 10px; }
+.offer-footer { margin-top: 20px; padding: 16px 0; }
+.mobile-offer { display: none; }
+@media (max-width: 600px) {
+  .offer-cell { padding: 10px 12px; }
+  .offer-section h3 { padding: 12px; }
+  .offer-heading { padding: 12px; }
+  .offer-heading h2 { font-size: 16px; }
+  .offer-field-row { grid-template-columns: 1fr; border-bottom: 1px solid var(--offer-line); }
+  .offer-cell + .offer-cell { border-left: 0; background: #FAF8F4; }
+  .mobile-offer { display: block; font-size: 11px; color: var(--offer-accent); font-weight: 600; margin-bottom: 4px; }
+  .offer-footer .offer-primary { width: 100%; }
+}
+
+/* TEAM-43: landscape dashboard and responsive form */
+.job-offer-page { padding: clamp(12px, 2vw, 28px); }
+.offer-header { margin-bottom: 14px; }
+.job-offer-page h1 { font-size: clamp(25px, 3vw, 36px); margin: 6px 0; }
+.offer-toolbar { margin-bottom: 12px; }
+.offer-matrix { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 14px; }
+.offer-section { grid-column: auto; margin: 0; min-width: 0; }
+.offer-section h3 { padding: 0; }
+.job-offer-page .section-toggle { display: flex; align-items: center; width: 100%; text-align: left; border: 0; border-radius: 0; background: transparent; font-weight: 600; padding: 10px 14px; }
+.section-toggle .section-chevron { margin-left: auto; margin-right: 0; font-size: 20px; }
+.section-offer-headings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); background: #FAF8F4; border-bottom: 1px solid var(--offer-line); }
+.section-offer-headings > div { padding: 8px 12px; min-width: 0; overflow-wrap: anywhere; }
+.section-offer-headings > div + div { border-left: 1px solid var(--offer-line); }
+.section-offer-headings small, .section-offer-headings strong { display: block; }
+.section-offer-headings small { color: var(--offer-accent); font-size: 11px; }
+.offer-cell { padding: 6px 12px; }
+.offer-field-row:last-child .offer-cell { padding-bottom: 12px; }
+.job-offer-page label { margin-bottom: 4px; font-size: 13px; }
+.job-offer-page input, .job-offer-page select, .job-offer-page textarea, .not-applicable { padding: 8px 10px; min-height: 44px; scroll-margin: 20px 0 130px; }
+.job-offer-page textarea { min-height: 64px; }
+.compensation-summary { background: #FFF0D6; border-top: 1px solid var(--offer-line); }
+.compensation-summary small, .compensation-summary strong { display: block; }
+.compensation-summary small { color: var(--offer-muted); margin-top: 4px; }
+.compensation-summary strong { color: var(--offer-accent); font-size: 21px; overflow-wrap: anywhere; }
+.offer-footer { position: sticky; bottom: 0; z-index: 5; background: #FAF8F4; border-top: 1px solid var(--offer-line); box-shadow: 0 -4px 12px #2925240d; margin-top: 12px; padding: 10px 0 max(10px, env(safe-area-inset-bottom)); }
+@media (min-width: 1200px) { .offer-matrix { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 767px) {
+  .offer-field-row { grid-template-columns: minmax(0,1fr); border-bottom: 1px solid var(--offer-line); }
+  .offer-cell + .offer-cell { border-left: 0; background: #FAF8F4; }
+  .mobile-offer { display: block; font-size: 11px; color: var(--offer-accent); font-weight: 600; margin-bottom: 4px; overflow-wrap: anywhere; }
+  .offer-footer .offer-primary { width: 100%; }
+  .offer-footer { gap: 6px; }
+  .offer-footer p { font-size: 12px; }
+}
+
+/* TEAM-43: amber offer-centric layout */
+.offer-centric { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.offer-panel { min-width: 0; background: var(--offer-surface); border: 1px solid var(--offer-line); border-radius: 14px; padding: 12px; box-shadow: 0 4px 16px #29252414; }
+.offer-panel .offer-heading { position: relative; margin-bottom: 12px; padding: 14px; }
+.offer-panel .offer-section { margin-bottom: 10px; }
+.offer-panel .offer-section:last-child { margin-bottom: 0; }
+.offer-inner-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 12px; padding: 12px; align-items: start; }
+.offer-inner-grid .offer-cell { padding: 0; border: 0; background: transparent; }
+.offer-inner-grid .wide-field { grid-column: 1 / -1; }
+.offer-inner-grid label { display: block; overflow-wrap: anywhere; }
+.offer-panel .compensation-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 12px; }
+.offer-panel.is-saved { border-color: #54845f; }
+.offer-heading .saved-mark { display: inline-block; color: #205c35; background: #eaf4e9; padding: 3px 8px; border-radius: 6px; margin-top: 6px; letter-spacing: 0; }
+.offer-footer { padding: 12px; border: 1px solid var(--offer-line); border-radius: 10px; }
+.save-feedback { flex: 1 1 240px; min-width: 0; }
+.save-feedback strong { display: block; font-size: 15px; }
+.offer-footer.save-saved { background: #eaf4e9; border-color: #91b69a; color: #205c35; }
+.offer-footer.save-saved p { color: #205c35; }
+.job-offer-page .save-saved .offer-primary { background: #287346; border-color: #287346; }
+.job-offer-page .save-saved .offer-primary:hover { background: #205c35; }
+.offer-footer.save-dirty { background: #FFF0D6; color: #70400f; }
+.offer-footer.save-error { background: #fcebe8; border-color: #dca49d; color: #9c2030; }
+@media (max-width: 1100px) { .offer-inner-grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 767px) { .offer-centric { grid-template-columns: minmax(0,1fr); } .offer-panel { padding: 8px; } .offer-footer { padding: 8px; } }
+@media (max-width: 380px) { .offer-panel .compensation-summary { grid-template-columns: minmax(0,1fr); } }
+
+/* Keep validation details below the save bar in normal document flow. */
+.offer-footer.save-error { position: static; }
+.offer-error-summary ul { margin: 6px 0 0; padding-left: 22px; }
+.offer-error-summary > div + div { margin-top: 12px; }
+.job-offer-page .section-toggle:focus-visible { outline-offset: -3px; }
+
+/* Distinguish section controls from the amber primary action. */
+.offer-heading > span:first-child, .offer-section h3 span, .offer-eyebrow { color: #92400E; }
+.job-offer-page .section-toggle { color: #292524; }
+.job-offer-page .section-toggle:hover { background: #FDE7BF; }
+.offer-panel { box-shadow: 0 4px 16px #29252414; }
+
+/* TEAM-43: botanical identity and visual hierarchy */
+.offer-header { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: 18px; padding: 24px clamp(16px, 3vw, 36px); border-radius: 18px; background: linear-gradient(115deg,#FFF9EF,#FDE7BF); border: 1px solid #E6D5BD; }
+.offer-botanical { position: absolute; right: 0; top: 0; width: 260px; height: auto; z-index: -1; pointer-events: none; }
+.offer-hero-copy { min-width: 0; padding-right: 145px; }
+.offer-hero-icon { display: grid; place-items: center; flex: 0 0 56px; height: 56px; color: #B45309; background: #FFF0D6; border-radius: 14px; }
+.offer-icon { width: 22px; height: 22px; flex: 0 0 auto; vertical-align: middle; }
+.offer-hero-icon .offer-icon { width: 34px; height: 34px; }
+.offer-actions button { display: inline-flex; align-items: center; gap: 8px; }
+.offer-actions .offer-icon { width: 18px; height: 18px; color: #92400E; }
+.offer-panel { box-shadow: 0 5px 18px #29252420; }
+.offer-panel .offer-heading { background: linear-gradient(115deg,#FFF3DF,#F8C77D); }
+.job-offer-page .section-toggle { gap: 10px; }
+.section-toggle > .offer-icon { color: #92400E; }
+.section-toggle .section-chevron { display: flex; }
+.section-toggle[aria-expanded="true"] .section-chevron .offer-icon { transform: rotate(180deg); }
+.offer-panel .compensation-summary { background: #FFF0D6; }
+.offer-footer.save-saved { border: 2px solid #54845f; }
+@media (max-width: 767px) { .offer-botanical { width: 135px; opacity: .35; } .offer-hero-copy { padding-right: 0; } .offer-header { align-items: flex-start; gap: 10px; padding: 16px; } .offer-hero-icon { flex-basis: 38px; height: 38px; } .offer-hero-icon .offer-icon { width: 24px; height: 24px; } }
+
+/* TEAM-43: warm career identity */
+.offer-header { min-height: 170px; background: linear-gradient(110deg,#FFF9EF 35%,#FDE7BF); }
+.offer-botanical { width: min(38%,420px); top: auto; bottom: 0; }
+.offer-hero-copy { padding-right: 0; max-width: 60%; }
+.offer-hero-icon { color: white; background: linear-gradient(145deg,#D97706,#92400E); }
+.offer-panel .offer-heading { background: linear-gradient(115deg,#FFF3DF 55%,#F8C77D); }
+.offer-panel .offer-heading h2 { display: flex; align-items: center; gap: 10px; }
+.offer-heading .company-mark { display: inline-grid; place-items: center; flex: 0 0 auto; min-width: 40px; padding: 0 9px; height: 40px; border-radius: 9px; background: #FFFFFF; border: 1px solid #E8B96D; color: #92400E; font-size: 12px; letter-spacing: 0; }
+.offer-panel .compensation-summary { background: linear-gradient(115deg,#FFF7E8,#FDE7BF); }
+.job-offer-page button { transition: background-color .16s, box-shadow .16s; }
+.job-offer-page .offer-primary { background: linear-gradient(135deg,#B45309,#92400E); }
+.job-offer-page .save-saved .offer-primary { background: #287346; }
+.job-offer-page .save-saved .offer-primary:hover { background: #205c35; }
+@media (max-width: 767px) { .offer-header { min-height: 0; } .offer-hero-copy { max-width: none; } .offer-botanical { display: none; } }
+@media (prefers-reduced-motion: reduce) { .job-offer-page button { transition: none; } }
+
+/* TEAM-43: cool canvas, distinct editable surfaces. */
+.job-offer-page .offer-panel { border-color: #CBD5E1; box-shadow: 0 5px 18px #33415520; }
+.job-offer-page input, .job-offer-page select, .job-offer-page textarea { background: #F8FAFC; border-color: #94A3B8; }
+.job-offer-page input[aria-invalid="true"], .job-offer-page select[aria-invalid="true"], .job-offer-page textarea[aria-invalid="true"] { border-color: #B42318; }
+.job-offer-page .offer-footer:not(.save-dirty):not(.save-error):not(.save-saved) { background: #FFFFFF; }
+
+/* TEAM-43: company suggestions */
+.company-autocomplete { position: relative; min-width: 0; }
+.company-suggestions { list-style: none; margin: 5px 0 0; padding: 4px; border: 1px solid #CBD5E1; border-radius: 8px; background: white; max-height: 250px; overflow-y: auto; box-shadow: 0 4px 12px #33415520; }
+.company-suggestions li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; cursor: pointer; font-size: 13px; border-radius: 5px; }
+.company-suggestions li span { min-width: 0; overflow-wrap: anywhere; }
+.company-suggestions li:hover, .company-suggestions li[aria-selected="true"] { background: #FFF0D6; }
+.company-suggestions strong { color: #92400E; background: #FDE7BF; padding: 3px 6px; border-radius: 4px; flex-shrink: 0; }
+
+
+/* Sprint 2 integration: comparison results and personal priorities only. */
+.job-offer-page .priority-selection, .job-offer-page .comparison-results {
+  margin: 24px 0; padding: 20px; border: 1px solid var(--offer-line);
+  border-radius: 12px; background: var(--offer-surface); color: var(--offer-ink);
+}
+.job-offer-page .priority-selection h2, .job-offer-page .comparison-results h2 {
+  color: var(--offer-ink); margin: 0 0 10px;
+}
+.priority-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 16px 0; }
+.job-offer-page .priority-option { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid var(--offer-line); border-radius: 8px; cursor: pointer; }
+.job-offer-page .priority-option:has(input:checked) { background: #FFF0D6; border-color: var(--offer-accent); }
+.job-offer-page .priority-option input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 3px 0 0; flex: 0 0 18px; accent-color: var(--offer-accent); }
+.priority-content { display: flex; flex-direction: column; gap: 4px; }
+.priority-content small, .priority-footer { color: var(--offer-muted); font-weight: 400; }
+.priority-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.comparison-results { overflow-x: auto; }
+.comparison-results .comparison-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 16px 0; }
+.comparison-results th, .comparison-results td { padding: 12px; border: 1px solid var(--offer-line); text-align: left; overflow-wrap: anywhere; vertical-align: top; }
+.comparison-results thead th { background: #F6EDE0; color: var(--offer-ink); }
+.comparison-results .comparison-table-title th { color: var(--offer-accent); }
+.comparison-results .highlighted-priority { background: #FFF0D6; }
+.priority-marker { display: inline-block; color: var(--offer-accent); font-size: 12px; }
+.comparison-winner { font-weight: 600; }
+.comparison-badge { display: inline-block; margin-left: 6px; padding: 2px 6px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 12px; }
+.comparison-difference td { font-weight: 600; }
