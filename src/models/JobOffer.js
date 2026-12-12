@@ -9,8 +9,12 @@ class JobOffer {
         positionTitle = "",
         compensation = new Compensation(),
         benefits = new Benefits(),
-        workConditions = new WorkConditions()
+        workConditions = new WorkConditions(),
+        city = "",
+        region = ""
     ) {
+        this.city = city;
+        this.region = region;
         this.companyName = companyName;
         this.positionTitle = positionTitle;
         this.compensation = compensation;
@@ -20,7 +24,12 @@ class JobOffer {
 
     getTotalCompensation() {
         return Number(this.compensation.salary) +
-               Number(this.compensation.bonus);
+               Number(this.compensation.bonus) +
+               Number(this.compensation.stockEquity ?? 0);
+    }
+
+    getFirstYearCompensation() {
+        return this.getTotalCompensation() + Number(this.compensation.signingBonus ?? 0);
     }
 }
 
